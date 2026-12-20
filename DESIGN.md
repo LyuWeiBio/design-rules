@@ -1,76 +1,121 @@
-# DESIGN.md — Anti-Slop Design Rules for Web & Slide Decks
+# DESIGN.md
 
-Drop this file into any repo or pass it to Codex / Gemini before generating UI screens, web pages, or presentation slides.
+An executable anti-slop design rulebook for AI coding and design agents building **Web UI** and **Slide Decks**.
 
----
+**Core stance:** Reject templated visuals, meaningless decoration, text bloat, and fabricated data. Keep every surface deliberate, legible, and grounded in real content.
 
-## 1. Hard Bans (Zero AI Slop)
+**Constraint levels:**
+- **MUST / MUST NOT**: Non-negotiable requirement unless the user explicitly overrides it.
+- **SHOULD / SHOULD NOT**: Default baseline; deviate only when an explicit exception applies.
+- **MAY**: Optional refinement when it improves clarity.
 
-Never use any of the following unless explicitly requested by the user:
-- Purple/blue/neon gradients, glowing text, glassmorphism blobs, or pulsing/breathing icons
-- Eyebrow labels above headings (e.g., `OUR FEATURES`, `WHY CHOOSE US`)
-- Redundant section names, decorative section dividers, or generic 3-column feature cards
-- Emojis as UI icons, middle dots (`·`) as decorative separators, or arrow symbols (`→`) in prose
-- Scroll-reveal gimmicks, abrupt transitions, or layout shifts during load/interaction
-- Mixing serif and sans-serif inside a product UI or data slide
-- Default generic Lucide icons when a cohesive alternative icon set is available
-- Fake placeholder names (e.g., "Sarah Chen", "Marcus Chen"), fake hero dashboards, or Lorem Ipsum
-- Poetic color token names (`ink`, `paper`, `ember`) — always name tokens by semantic role
+**Overarching exception rule:** Numeric defaults in this document exist to prevent visual bloat, not to create rigid quotas. Agents **MUST NOT** sacrifice brand identity, usability, accessibility, or informational/scientific integrity to hit a numeric target.
 
 ---
 
-## 2. Typography & Visual Hierarchy
+## Core Rules
 
-- **One typeface** across the entire product or deck (clean sans-serif; monospace only for code/data/IDs).
-- **Three core sizes only**:
-  - Web UI: `20px` (page/section title), `16px` (primary body / card figure), `14px` (secondary label / metadata). Use `12px` sparingly for table headers or footnotes only.
-  - Slide Decks (16:9): Fixed 3-tier scale — e.g., `28–32pt` (takeaway title), `18–20pt` (section/chart header), `13–15pt` (body/annotations).
-- **Weight discipline**: Default to `Regular (400)` or `Medium (500)`; cap at `Semibold (600)`. Avoid `Bold (700+)` for routine emphasis.
-- **Hierarchy via color, not weight**: Separate primary, secondary, and muted text using contrast levels (e.g., `#111827` → `#4B5563` → `#9CA3AF`) rather than bolding everything.
+*Scope: All surfaces (Web UI and Slide Decks).*
 
----
+### 1. Anti-Slop Bans
+- Agents **MUST NOT** use generic AI visual clichés unless explicitly requested: purple/neon gradients, glowing text, glassmorphism blobs, pulsing/breathing status icons, or decorative 3-column feature cards.
+- Agents **MUST NOT** add decorative clutter: uppercase eyebrow labels above headings (e.g., `OUR FEATURES`), redundant section dividers, emojis as UI icons, middle dots (`·`) as decorative separators, or arrow symbols (`→`) in running prose.
+- Agents **MUST NOT** fabricate data, metrics, user personas (e.g., "Sarah Chen", "Marcus Chen"), fake hero dashboards, or Lorem Ipsum. Use real data, real schemas, or clearly labeled `[TBD: missing metric]` placeholders.
 
-## 3. Color, Spacing & Iconography
+### 2. Accessibility & Contrast
+- Normal body and UI text **MUST** achieve at least **WCAG AA 4.5:1** contrast against its background.
+- Large text (`≥24px` regular or `≥18.67px` bold in web UI; `≥18pt` regular or `≥14pt` bold on slides) and essential UI controls or chart elements **MUST** achieve at least **3:1** contrast.
+- Agents **MUST NOT** use low-contrast light grays such as `#9CA3AF` on white (`#FFFFFF`, ~2.5:1) for readable body, label, or metadata text. Use `#4B5563` or darker on white for secondary text; reserve lighter grays strictly for non-essential disabled states or subtle dividers.
+- Visual hierarchy **MUST NOT** rely on color alone. Combine at least two cues—such as size, spacing, position, and restrained weight—so hierarchy remains clear for color-vision-deficient readers and grayscale prints.
 
-- **90%+ neutrals**: Clean white/off-white canvas, subtle neutral borders (`1px`), dark neutral text.
-- **One restrained accent color** for the single highest-priority action, active state, or key data highlight.
-- **Strict spacing scale**: Every margin, padding, and gap must come from a 4px/8px scale (`4, 8, 12, 16, 24, 32, 48, 64`). No arbitrary pixel values.
-- **Semantic design tokens only**: Name tokens by function — `bg-canvas`, `bg-surface`, `border-subtle`, `text-primary`, `text-secondary`, `text-muted`, `accent-primary`.
-- **Single icon set & stroke weight**: Use one cohesive icon pack and consistent stroke width across every screen or slide.
+### 3. Typography
+- Surfaces **SHOULD** use one clean sans-serif typeface throughout (monospace **MAY** be used for code, identifiers, and tabular numbers). Avoid mixing serif and sans-serif inside a product UI or data slide unless an established brand system requires it.
+- Surfaces **SHOULD** default to a **3-tier type scale** (see medium-specific baselines below). *Exception:* Add a fourth step only when genuine structural hierarchy (e.g., editorial display titles, dense data tables, or footnote attribution) requires it.
+- Weight **SHOULD** default to Regular (`400`) or Medium (`500`), capping routine emphasis at Semibold (`600`). *Exception:* Bold (`700`) **MAY** be used sparingly where legibility, small-size contrast, or brand typography requires it.
 
----
+### 4. Color, Spacing & Iconography
+- Surfaces **SHOULD** default to **~90% neutrals** (clean canvas, dark neutral text, subtle `1px` borders) plus **one primary accent color** for the main action or key highlight. *Exception:* Expand the palette for established brand guidelines, semantic status colors (error, warning, success), or multi-series charts where distinct, colorblind-safe hues carry data meaning.
+- Spacing **SHOULD** follow a strict **4px / 8px scale** (`4, 8, 12, 16, 24, 32, 48, 64`). Avoid arbitrary pixel offsets.
+- Design tokens **MUST** be named by semantic role (`bg-canvas`, `bg-surface`, `border-subtle`, `text-primary`, `text-secondary`, `accent-primary`), never by poetic names (`ink`, `paper`, `ember`).
+- Each surface **SHOULD** use a single cohesive icon set with uniform stroke weight. Avoid defaulting to generic Lucide icons when a cleaner or product-matched icon set is available.
 
-## 4. Content & Copy Discipline
-
-- **Delete excess text**: Cut copy by 40–50% on every pass.
-- **No full sentences inside cards or metric tiles**: Use one number/value + one short label; move explanations to hover, tooltips, or footnotes.
-- **Real data only**: Design with actual datasets, real metrics, real labels, and real edge-case strings — never tidy fabricated numbers.
-
----
-
-## 5. Surface-Specific Rules
-
-### Web Pages & Apps
-1. **Map every state before styling**: Design `default`, `empty`, `loading`, `error`, and `overflow` states for every view.
-2. **Stress-test before finishing**: Test with unusually long titles, missing fields, zero-row tables, and narrow viewports; eliminate every layout shift.
-3. **Motion with purpose**: Keep animations fast (`150–200ms`), subtle, and functional (confirming state change or feedback), never decorative.
-
-### PPT & Slide Decks (Especially Scientific / Technical)
-1. **One takeaway per slide**: Put the single conclusion directly in the slide title — never a generic label like "Results" or "Overview".
-2. **35–40% minimum whitespace**: Split dense slides into two rather than shrinking font sizes or cramming boxes.
-3. **Flat, clean data visuals**: Remove heavy drop shadows, multi-layer card borders, and 3D effects. Match chart colors to the deck's neutral palette + single accent color to highlight the key series.
+### 5. Copy Discipline
+- First-draft prose **SHOULD** be tightened by **~30–50%** to remove filler, hedging, and repetition.
+- Metric tiles and compact cards **SHOULD NOT** contain full sentences; use one value plus one short label, moving secondary context to tooltips, hover states, or footnotes.
+- *Exception:* **MUST NOT** delete text that carries essential usability guidance, accessibility labels, safety/legal disclaimers, or scientific evidence (see Slide Decks).
 
 ---
 
-## 6. Agent Execution Workflow (For Codex / Gemini)
+## Web UI
 
-Never ship a first draft. Follow this 4-step loop:
-1. **Map & Constrain**: List all screens/slides and states first; lock down tokens in `DESIGN.md` before writing layout code.
-2. **Diverge (3–5+ drafts)**: For each key screen or master slide, generate 3–5 distinct layout options (or 10+ for flagship views) referencing strong real-world benchmarks.
-3. **Select & Merge**: Pick one clean structural base, pull in the strongest elements from other options, and discard the rest.
-4. **Two Subtraction Passes**:
-   - **Pass 1 (Cut)**: Delete half the text, all eyebrow labels, decorative dividers, redundant boxes, and visual noise.
-   - **Pass 2 (Align)**: Audit spacing scale, alignment, text contrast hierarchy, icon consistency, and edge-case states.
+*Scope: Web applications, dashboards, marketing pages, and interactive components.*
 
-### Ready-to-Use Follow-Up Prompt (Paste After Draft 1)
-> Review the current layout against `DESIGN.md`. Do a subtraction-only pass: remove at least 40% of the text, delete all eyebrow labels, redundant section headers, decorative dividers, bold overuse, and generic accent gradients. Enforce the 3-size type scale, color-based hierarchy, 4/8px spacing grid, and real data/edge states. Do not add new widgets.
+- **Default type baseline:** `20px` (page/section title), `16px` (primary body/value), `14px` (secondary label/metadata), with `12px` permitted only for dense table headers or footnotes where contrast remains ≥4.5:1.
+- **State completeness:** Agents **MUST** design and handle `default`, `empty`, `loading`, `error`, and `overflow` states for every interactive view—never only the ideal populated state.
+- **Layout stability:** Components **MUST NOT** cause abrupt layout shifts on load, hover, or data updates. Reserve dimensions for dynamic content and async media.
+- **Edge-case stress testing:** Before finalizing, agents **SHOULD** test layouts against long titles, missing fields, zero-row tables, and narrow viewports.
+- **Motion:** Transitions **SHOULD** be fast (`150–200ms`), subtle, and functional (confirming state change or user feedback). Avoid scroll-reveal theatrics and continuous ambient animations.
+
+---
+
+## Slide Decks
+
+*Scope: Presentation slides (HTML, PowerPoint, Keynote, Google Slides), with emphasis on scientific and technical decks.*
+
+- **Default type baseline (16:9):** `28–32pt` (takeaway title), `18–20pt` (section or chart header), `13–15pt` (body text, labels, and method notes).
+- **One takeaway per slide:** Each content slide **SHOULD** state its single conclusion directly in the title (e.g., "Treatment X cut off-target edits by 62% across 3 cell lines") rather than using generic labels like "Results" or "Overview".
+- **Whitespace baseline:** Slides **SHOULD** preserve **~35–40% open whitespace**. Split overcrowded slides into two instead of shrinking text below legibility. *Exception:* Reference tables, system architectures, or dense evidence appendices **MAY** use tighter density if grouping and alignment remain scannable.
+- **Evidence integrity (Scientific & Technical Slides):** Visual simplification **MUST NOT** strip scientific rigor. Data and result slides **MUST** retain key evidence: sample sizes (`n`), uncertainty measures (SD, SEM, 95% CI, or error bars), key boundary conditions or limitations, and essential method/assay context. Place secondary method details in a compact, readable footer (`≥11–12pt`, ≥4.5:1 contrast) rather than deleting them.
+- **Flat, aligned visuals:** Charts and diagrams **MUST NOT** use 3D effects, heavy drop shadows, or nested decorative boxes. Match chart styling to the deck's neutral base and use the accent color (or a restrained colorblind-safe palette for multi-series data) to direct attention to the key series.
+
+---
+
+## Agent Workflow
+
+*Scope: Execution loop for AI coding and design agents.*
+
+Agents **MUST NOT** treat the first draft as final. Match exploration depth to task scale and risk:
+
+1. **Map & Constrain:** Enumerate all required screens/slides, data inputs, and edge states before generating layouts. Read `DESIGN.md` and lock semantic tokens first.
+2. **Scale-Matched Exploration:**
+   - *Small tweak / routine slide / single component:* **1–2** focused drafts.
+   - *Key product screen / master slide template:* **3–5** structurally distinct layout options.
+   - *Flagship page / brand-defining redesign:* **5–10** options (referencing strong real-world benchmarks where helpful).
+3. **Select & Consolidate:** Choose the cleanest structural base, merge the strongest elements from other drafts, and discard the rest.
+4. **Two Refinement Passes:**
+   - **Pass 1 — Subtraction:** Cut filler text, remove eyebrow labels, decorative dividers, redundant boxes, and visual noise while verifying no required evidence or accessibility labels were lost.
+   - **Pass 2 — Polish & Audit:** Verify WCAG AA contrast (`≥4.5:1` / `≥3:1`), non-color hierarchy cues, `4/8px` spacing alignment, icon consistency, and edge/error states.
+
+### Subtraction-Pass Prompt (Use After Draft 1)
+> Audit the current output against `DESIGN.md`. Run a subtraction-only pass: remove filler copy, eyebrow labels, decorative dividers, unnecessary boxes, and generic gradients. Verify WCAG AA contrast (no light gray text on white), ensure hierarchy uses size/spacing/position in addition to color, and confirm all required data, states, and scientific evidence (`n`, uncertainty, limitations, method notes) remain intact. Do not add new decorative widgets.
+
+---
+
+## Before / After Examples
+
+### Example 1 — Scientific Result Slide (Noise Removed, Evidence Preserved)
+
+**Before (AI slop):**
+- Title: `KEY RESULTS` (with eyebrow `PHASE 2 BREAKTHROUGH` and purple gradient header bar)
+- Layout: 3 shadowed rounded cards with rocket/sparkles emojis and full-sentence paragraphs praising "dramatic improvements"
+- Missing: Sample size, variance, assay condition, and negative/null finding
+
+**After (`DESIGN.md` applied):**
+- **Title (`30pt`, Medium, `#111827`):** `Compound B reduced viral load by 1.8 log10 at 48 h, with no gain over control at 12 h`
+- **Visual (60% width, flat chart):** Neutral gray bars for Vehicle and Compound A; single accent color (`#1D4ED8`) for Compound B; error bars showing 95% CI
+- **Right summary column (30% width, generous whitespace):**
+  - `−1.8 log10` / `48 h viral titer vs. vehicle (p = 0.004)`
+  - `n = 6` / `biological replicates per group`
+  - `Limitation:` `Single cell line (A549); in vivo PK not yet tested`
+- **Footer (`12pt`, `#4B5563` on `#FFFFFF`, contrast 7.5:1):** `Assay: RT-qPCR normalized to GAPDH; two-sided Mann–Whitney U test.`
+
+### Example 2 — Web UI Metric Card (Contrast & Copy Fixed)
+
+**Before (AI slop):**
+- Purple-bordered card with pulsing green dot, bold `99.4%`, eyebrow `SYSTEM PERFORMANCE`, sentence `"Our pipeline has achieved an extraordinary level of uptime across all regions this month!"`, and `#9CA3AF` timestamp on white.
+
+**After (`DESIGN.md` applied):**
+- Clean `1px` neutral border (`#E5E7EB`) on `#FFFFFF` surface, `16px` padding:
+  - Label (`14px`, Medium, `#4B5563`): `Pipeline success rate (30d)`
+  - Value (`20px`, Semibold, `#111827`): `99.4%` + plain delta badge (`+0.3%`, `#065F46` on `#ECFDF5`)
+  - Metadata (`14px`, Regular, `#4B5563`, contrast ≥7:1): `1,248 / 1,255 runs (7 timeouts)` — full breakdown on click/hover
