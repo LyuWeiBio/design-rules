@@ -62,10 +62,12 @@ An executable anti-slop design rulebook for AI coding and design agents building
 
 *Scope: Presentation slides (HTML, PowerPoint, Keynote, Google Slides), with emphasis on scientific and technical decks.*
 
-- **Default type baseline (16:9):** `28–32pt` (takeaway title), `18–20pt` (section or chart header), `13–15pt` (body text, labels, and method notes).
+**Precedence:** [SLIDES.md](https://github.com/LyuWeiBio/slide-design-rules/blob/main/SLIDES.md) is authoritative for presentation-specific requirements, profile defaults, workflow, and scoped exceptions. Non-conflicting Core Rules remain applicable; do not weaken accessibility or evidence integrity.
+
+- **Typography:** Follow the selected profile, type scale, and role-specific floors in SLIDES.md.
 - **One takeaway per slide:** Each content slide **SHOULD** state its single conclusion directly in the title (e.g., "Treatment X cut off-target edits by 62% across 3 cell lines") rather than using generic labels like "Results" or "Overview".
-- **Whitespace baseline:** Slides **SHOULD** preserve **~35–40% open whitespace**. Split overcrowded slides into two instead of shrinking text below legibility. *Exception:* Reference tables, system architectures, or dense evidence appendices **MAY** use tighter density if grouping and alignment remain scannable.
-- **Evidence integrity (Scientific & Technical Slides):** Visual simplification **MUST NOT** strip scientific rigor. Data and result slides **MUST** retain key evidence: sample sizes (`n`), uncertainty measures (SD, SEM, 95% CI, or error bars), key boundary conditions or limitations, and essential method/assay context. Place secondary method details in a compact, readable footer (`≥11–12pt`, ≥4.5:1 contrast) rather than deleting them.
+- **Whitespace:** Follow the selected Talk or Report profile and slide-type exceptions in SLIDES.md; split overcrowded slides rather than shrinking below the applicable font floor.
+- **Evidence integrity (Scientific & Technical Slides):** Visual simplification **MUST NOT** strip scientific rigor. Data and result slides **MUST** retain applicable key evidence: sample sizes (`n`), uncertainty measures (SD, SEM, 95% CI, or error bars), key boundary conditions or limitations, and essential method/assay context. Place secondary method details in a compact, readable footer (role-specific floor in SLIDES.md, ≥4.5:1 contrast) rather than deleting them.
 - **Flat, aligned visuals:** Charts and diagrams **MUST NOT** use 3D effects, heavy drop shadows, or nested decorative boxes. Match chart styling to the deck's neutral base and use the accent color (or a restrained colorblind-safe palette for multi-series data) to direct attention to the key series.
 
 ---
